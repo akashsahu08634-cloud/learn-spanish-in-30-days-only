@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Learn Spanish in 30 Days Only by Akash Sahu</title>
 
   <style>
@@ -13,8 +14,10 @@
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: #f5f7fb;
-      color: #1f2937;
+      background:
+        radial-gradient(circle at top left, rgba(255, 193, 7, 0.18), transparent 35%),
+        linear-gradient(135deg, #060816, #10182f 45%, #120617);
+      color: #f8fafc;
     }
 
     .app {
@@ -23,11 +26,12 @@
     }
 
     .sidebar {
-      width: 330px;
-      background: #111827;
-      color: white;
+      width: 340px;
+      background: rgba(3, 7, 18, 0.88);
+      border-right: 1px solid rgba(255,255,255,0.08);
       padding: 22px;
       overflow-y: auto;
+      backdrop-filter: blur(16px);
     }
 
     .brand {
@@ -38,31 +42,47 @@
     }
 
     .logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #f97316, #dc2626);
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #facc15, #f97316, #dc2626);
       display: grid;
       place-items: center;
       font-weight: bold;
-      font-size: 22px;
+      font-size: 23px;
+      color: #111827;
+      box-shadow: 0 15px 35px rgba(250, 204, 21, 0.28);
     }
 
     .brand h1 {
       margin: 0;
-      font-size: 23px;
+      font-size: 22px;
+      letter-spacing: 0.3px;
     }
 
     .brand p,
     .brand small {
-      margin: 2px 0;
-      color: #d1d5db;
+      margin: 3px 0;
+      color: #cbd5e1;
+    }
+
+    .premium-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      padding: 7px 11px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .user-panel {
-      background: #1f2937;
+      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.11);
       padding: 18px;
-      border-radius: 18px;
+      border-radius: 22px;
       margin-bottom: 20px;
     }
 
@@ -77,8 +97,8 @@
 
     .progress-bar {
       width: 100%;
-      height: 10px;
-      background: #374151;
+      height: 11px;
+      background: rgba(255,255,255,0.12);
       border-radius: 100px;
       overflow: hidden;
     }
@@ -87,31 +107,33 @@
       display: block;
       height: 100%;
       width: 0%;
-      background: #22c55e;
+      background: linear-gradient(90deg, #22c55e, #facc15);
     }
 
     .chapter-list {
       display: grid;
-      gap: 8px;
+      gap: 9px;
     }
 
     .chapter-button {
       width: 100%;
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
-      background: #1f2937;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px;
+      border-radius: 15px;
+      background: rgba(255,255,255,0.06);
       color: white;
       text-align: left;
       cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .chapter-button:hover {
-      background: #374151;
+      background: rgba(255,255,255,0.11);
+      transform: translateY(-1px);
     }
 
     .chapter-button.locked {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -120,7 +142,7 @@
     }
 
     .chapter-button.current {
-      border-left: 5px solid #f97316;
+      border-left: 5px solid #facc15;
     }
 
     .main {
@@ -131,20 +153,24 @@
 
     .hero-card {
       min-height: 88vh;
-      background: white;
-      border-radius: 28px;
-      padding: 40px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.14), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 34px;
+      padding: 42px;
       display: grid;
       grid-template-columns: 1.2fr 0.8fr;
       gap: 30px;
       align-items: center;
-      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+      backdrop-filter: blur(18px);
     }
 
     .tag {
       display: inline-block;
-      background: #ffedd5;
-      color: #c2410c;
+      background: rgba(250, 204, 21, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(250, 204, 21, 0.35);
       padding: 8px 13px;
       border-radius: 100px;
       font-size: 13px;
@@ -152,21 +178,28 @@
     }
 
     .hero-text h2 {
-      font-size: 44px;
-      line-height: 1.1;
+      font-size: 48px;
+      line-height: 1.06;
       margin: 18px 0;
+    }
+
+    .gold-text {
+      background: linear-gradient(90deg, #facc15, #fb923c);
+      -webkit-background-clip: text;
+      color: transparent;
     }
 
     .hero-text p {
       font-size: 18px;
-      color: #4b5563;
+      color: #cbd5e1;
+      line-height: 1.7;
     }
 
     .login-box {
       margin-top: 28px;
       display: grid;
       gap: 12px;
-      max-width: 420px;
+      max-width: 440px;
     }
 
     label {
@@ -177,35 +210,65 @@
     textarea,
     select {
       width: 100%;
-      padding: 14px;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
+      padding: 15px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
       font-size: 16px;
+      background: rgba(15, 23, 42, 0.8);
+      color: white;
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #94a3b8;
     }
 
     button {
       border: none;
-      background: #2563eb;
-      color: white;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
       padding: 14px 18px;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
       font-weight: bold;
       font-size: 15px;
+      transition: 0.2s ease;
     }
 
     button:hover {
-      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 25px rgba(249, 115, 22, 0.25);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
     .ghost-btn {
       background: transparent;
-      border: 1px solid #9ca3af;
-      color: inherit;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: white;
     }
 
     .ghost-btn:hover {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .blue-btn {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: white;
+    }
+
+    .green-btn {
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: #052e16;
+    }
+
+    .red-btn {
+      background: linear-gradient(135deg, #fb7185, #dc2626);
+      color: white;
     }
 
     .hero-visual {
@@ -214,15 +277,18 @@
     }
 
     .spanish-card {
-      background: linear-gradient(135deg, #fb923c, #ef4444);
-      color: white;
-      padding: 30px;
-      border-radius: 28px;
-      min-height: 250px;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.28), transparent 30%),
+        linear-gradient(135deg, #facc15, #f97316, #dc2626);
+      color: #111827;
+      padding: 32px;
+      border-radius: 30px;
+      min-height: 260px;
+      box-shadow: 0 25px 55px rgba(249, 115, 22, 0.28);
     }
 
     .big-word {
-      font-size: 58px;
+      font-size: 62px;
       font-weight: bold;
       margin: 15px 0;
     }
@@ -235,10 +301,11 @@
     }
 
     .mini-grid div {
-      background: #f9fafb;
+      background: rgba(255,255,255,0.09);
       padding: 18px;
-      border-radius: 18px;
-      border: 1px solid #e5e7eb;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.11);
+      color: white;
     }
 
     .hidden {
@@ -250,11 +317,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: white;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
       padding: 24px;
-      border-radius: 22px;
+      border-radius: 25px;
       margin-bottom: 20px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+      backdrop-filter: blur(16px);
+    }
+
+    .topbar p,
+    .dashboard-head p {
+      color: #cbd5e1;
     }
 
     .tabs {
@@ -265,27 +339,24 @@
     }
 
     .tab {
-      background: white;
-      color: #1f2937;
-      border: 1px solid #d1d5db;
+      background: rgba(255,255,255,0.07);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.12);
     }
 
     .tab.active {
-      background: #2563eb;
-      color: white;
-    }
-
-    .quiz-tab {
-      background: #f97316;
-      color: white;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #111827;
     }
 
     .section {
       display: none;
-      background: white;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
       padding: 24px;
-      border-radius: 22px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+      border-radius: 25px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.2);
+      backdrop-filter: blur(16px);
     }
 
     .active-section {
@@ -301,18 +372,29 @@
     }
 
     .lesson-grid {
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 
     .lesson-card,
     .vocab-card,
     .object-card,
     .roadmap-card,
-    .question-card {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
+    .question-card,
+    .coach-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255,255,255,0.11);
       padding: 18px;
-      border-radius: 18px;
+      border-radius: 20px;
+      color: white;
+    }
+
+    .lesson-card p,
+    .vocab-card p,
+    .roadmap-card p,
+    .coach-card p,
+    .question-card p {
+      color: #cbd5e1;
+      line-height: 1.6;
     }
 
     .vocab-grid {
@@ -320,7 +402,7 @@
     }
 
     .object-grid {
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
     }
 
     .object-card {
@@ -329,16 +411,16 @@
     }
 
     .object-card .emoji {
-      font-size: 45px;
+      font-size: 48px;
       display: block;
       margin-bottom: 10px;
     }
 
     .story-box {
-      background: #fff7ed;
-      border-left: 5px solid #f97316;
+      background: rgba(251, 146, 60, 0.12);
+      border-left: 5px solid #facc15;
       padding: 20px;
-      border-radius: 16px;
+      border-radius: 18px;
       line-height: 1.7;
     }
 
@@ -350,10 +432,10 @@
 
     .quiz-options label {
       font-weight: normal;
-      background: white;
-      border: 1px solid #d1d5db;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
       padding: 10px;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
     }
 
@@ -361,16 +443,69 @@
       margin-top: 20px;
       padding: 18px;
       border-radius: 18px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
     .roadmap {
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     }
 
     .roadmap-card.locked {
       opacity: 0.55;
+    }
+
+    .practice-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .practice-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(250,204,21,0.25);
+      color: #fde68a;
+      padding: 10px 13px;
+      border-radius: 100px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .selected-practice {
+      font-size: 34px;
+      font-weight: bold;
+      color: #fde68a;
+      margin: 10px 0;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .feedback-good {
+      color: #86efac;
+      font-weight: bold;
+    }
+
+    .feedback-bad {
+      color: #fca5a5;
+      font-weight: bold;
+    }
+
+    .ai-box {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ai-answer {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 16px;
+      border-radius: 16px;
+      line-height: 1.7;
+      color: #dcfce7;
     }
 
     @media (max-width: 900px) {
@@ -394,6 +529,13 @@
       .main {
         padding: 18px;
       }
+
+      .topbar,
+      .dashboard-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
     }
   </style>
 </head>
@@ -407,6 +549,7 @@
           <h1>Learn Spanish</h1>
           <p>in 30 Days Only</p>
           <small>by Akash Sahu</small>
+          <span class="premium-badge">Premium AI Learning</span>
         </div>
       </div>
 
@@ -432,33 +575,36 @@
         <div class="hero-text">
           <span class="tag">A0 to C1 Spanish Learning Path</span>
 
-          <h2>Hola! Start your Spanish journey from zero.</h2>
+          <h2>
+            Learn Spanish in
+            <span class="gold-text">30 Days Only</span>
+          </h2>
 
           <p>
-            Create your username and start learning Spanish step by step.
-            Every chapter has lessons, vocabulary, sentences, grammar, stories,
-            and an assessment. Score 40 out of 50 to unlock the next chapter.
+            Start from zero and learn Spanish step by step. Every chapter includes
+            vocabulary, sentences, grammar, picture learning, story practice,
+            AI pronunciation coaching, voice recording, and assessment.
           </p>
 
           <div class="login-box">
             <label for="username">Create your username</label>
             <input id="username" type="text" placeholder="Example: Akash" />
-            <button onclick="createUser()">Start Learning</button>
+            <button onclick="createUser()">Start Premium Learning</button>
           </div>
         </div>
 
         <div class="hero-visual">
-          <div class="card spanish-card">
-            <h3>Today's Spanish</h3>
+          <div class="spanish-card">
+            <h3>AI Pronunciation Coach</h3>
             <p class="big-word">Hola</p>
-            <p>Hello</p>
+            <p>Listen, record, and check your pronunciation.</p>
           </div>
 
           <div class="mini-grid">
             <div>🏠 Casa</div>
             <div>🍎 Manzana</div>
             <div>📚 Libro</div>
-            <div>☀️ Sol</div>
+            <div>🎙️ Voice Practice</div>
           </div>
         </div>
       </section>
@@ -479,13 +625,17 @@
           <button class="tab" onclick="showSection('vocab', this)">B. Vocabulary</button>
           <button class="tab" onclick="showSection('sentences', this)">C. Sentences</button>
           <button class="tab" onclick="showSection('story', this)">D. Story</button>
-          <button class="tab quiz-tab" onclick="showSection('quiz', this)">Assessment</button>
+          <button class="tab" onclick="showSection('coach', this)">AI Pronunciation</button>
+          <button class="tab" onclick="showSection('aiTeacher', this)">Ask AI Teacher</button>
+          <button class="tab" onclick="showSection('quiz', this)">Assessment</button>
         </div>
 
         <div id="learn" class="section active-section"></div>
         <div id="vocab" class="section"></div>
         <div id="sentences" class="section"></div>
         <div id="story" class="section"></div>
+        <div id="coach" class="section"></div>
+        <div id="aiTeacher" class="section"></div>
         <div id="quiz" class="section"></div>
       </section>
 
@@ -553,7 +703,7 @@
       ["Escuela", "School", "🏫"],
       ["Trabajo", "Work", "💼"],
       ["Dinero", "Money", "💰"],
-      ["Tiempo", "Time / weather", "⏰"],
+      ["Tiempo", "Time or weather", "⏰"],
       ["Día", "Day", "☀️"],
       ["Noche", "Night", "🌙"],
       ["Buenos días", "Good morning", "🌅"],
@@ -721,7 +871,7 @@
           title: `Day ${index + 1}: ${topic[1]}`,
           goal: topic[2],
           grammar: grammarLessons[index % grammarLessons.length],
-          teacherNote: `Today you are learning ${topic[1].toLowerCase()}. Read the Spanish word, say it loudly, then check the English meaning.`,
+          teacherNote: `Today you are learning ${topic[1].toLowerCase()}. Read the Spanish word, listen to the AI voice, repeat it loudly, then record yourself.`,
           vocab,
           sentences,
           storySpanish: `Hola, me llamo Akash. Estoy aprendiendo español cada día. Hoy estudio nuevas palabras y frases. Uso ejemplos simples, leo una historia pequeña y practico con preguntas. Paso a paso, puedo hablar, leer y escribir mejor en español.`,
@@ -737,6 +887,12 @@
     let unlockedChapter = Number(localStorage.getItem("unlockedChapter")) || 1;
     let completedChapters = JSON.parse(localStorage.getItem("completedChapters") || "[]");
     let currentChapterId = unlockedChapter;
+
+    let selectedPracticeText = "Hola";
+    let mediaRecorder;
+    let audioChunks = [];
+    let recognition;
+    let capturedTranscript = "";
 
     window.onload = function () {
       if (currentUser) {
@@ -868,10 +1024,14 @@
       document.getElementById("chapterTitle").innerText = chapter.title;
       document.getElementById("chapterGoal").innerText = chapter.goal;
 
+      selectedPracticeText = chapter.vocab[0][0];
+
       buildLesson(chapter);
       buildVocabulary(chapter);
       buildSentences(chapter);
       buildStory(chapter);
+      buildCoach(chapter);
+      buildAITeacher(chapter);
       buildQuiz(chapter);
 
       showSection("learn", document.querySelector(".tab"));
@@ -907,10 +1067,11 @@
             <h3>How to Practice</h3>
             <p>
               1. Read the Spanish word.<br>
-              2. Say it loudly.<br>
-              3. Check the English meaning.<br>
-              4. Write your own sentence.<br>
-              5. Take the assessment.
+              2. Click AI Pronounce.<br>
+              3. Repeat loudly.<br>
+              4. Record your voice.<br>
+              5. Check pronunciation feedback.<br>
+              6. Take the assessment.
             </p>
           </div>
         </div>
@@ -932,13 +1093,14 @@
     function buildVocabulary(chapter) {
       document.getElementById("vocab").innerHTML = `
         <h2>B. 20 Vocabulary Words</h2>
-        <p>Read each word, speak it loudly, and write it in your notebook.</p>
+        <p>Click any word to hear pronunciation.</p>
 
         <div class="vocab-grid">
           ${chapter.vocab.map((v, i) => `
             <div class="vocab-card">
               <h3>${i + 1}. ${v[2]} ${v[0]}</h3>
               <p><strong>English:</strong> ${v[1]}</p>
+              <button onclick="speakSpanish('${escapeText(v[0])}')">AI Pronounce</button>
             </div>
           `).join("")}
         </div>
@@ -948,13 +1110,14 @@
     function buildSentences(chapter) {
       document.getElementById("sentences").innerHTML = `
         <h2>C. 20 Daily Sentences</h2>
-        <p>These are practical Spanish sentences taught through English.</p>
+        <p>Listen to the sentence and repeat it slowly.</p>
 
         <div class="lesson-grid">
           ${chapter.sentences.map((s, i) => `
             <div class="lesson-card">
               <h3>${i + 1}. ${s[0]}</h3>
               <p>${s[1]}</p>
+              <button onclick="speakSpanish('${escapeText(s[0])}')">AI Pronounce</button>
             </div>
           `).join("")}
         </div>
@@ -968,105 +1131,4 @@
         <div class="story-box">
           <h3>Spanish Story</h3>
           <p>${chapter.storySpanish}</p>
-
-          <h3>Meaning in English</h3>
-          <p>${chapter.storyEnglish}</p>
-        </div>
-
-        <h3>Writing Practice</h3>
-        <textarea rows="6" placeholder="Write 5 Spanish sentences from today's chapter..."></textarea>
-      `;
-    }
-
-    function buildQuiz(chapter) {
-      document.getElementById("quiz").innerHTML = `
-        <h2>Assessment - 50 Marks</h2>
-        <p>You must score at least <strong>40 out of 50</strong> to unlock the next chapter.</p>
-
-        <form id="quizForm">
-          ${chapter.quiz.map((q, i) => `
-            <div class="question-card">
-              <h3>${i + 1}. ${q.q}</h3>
-
-              <div class="quiz-options">
-                ${q.options.map(opt => `
-                  <label>
-                    <input type="radio" name="q${i}" value="${opt}">
-                    ${opt}
-                  </label>
-                `).join("")}
-              </div>
-            </div>
-          `).join("")}
-        </form>
-
-        <button onclick="submitQuiz()">Submit Assessment</button>
-
-        <div id="scoreResult"></div>
-      `;
-    }
-
-    function submitQuiz() {
-      const chapter = chapters[currentChapterId - 1];
-      let correct = 0;
-
-      chapter.quiz.forEach((q, i) => {
-        const selected = document.querySelector(`input[name="q${i}"]:checked`);
-
-        if (selected && selected.value === q.answer) {
-          correct++;
-        }
-      });
-
-      const score = correct * 5;
-      const result = document.getElementById("scoreResult");
-
-      if (score >= 40) {
-        if (!completedChapters.includes(currentChapterId)) {
-          completedChapters.push(currentChapterId);
-        }
-
-        if (unlockedChapter === currentChapterId && unlockedChapter < 30) {
-          unlockedChapter++;
-        }
-
-        localStorage.setItem("completedChapters", JSON.stringify(completedChapters));
-        localStorage.setItem("unlockedChapter", String(unlockedChapter));
-
-        result.innerHTML = `
-          <div class="score-box">
-            <h3>Passed ✅</h3>
-            <p>Your score: <strong>${score}/50</strong></p>
-            <p>Great job! The next chapter is now unlocked.</p>
-            <button onclick="showDashboard()">Go to Dashboard</button>
-          </div>
-        `;
-      } else {
-        result.innerHTML = `
-          <div class="score-box">
-            <h3>Try Again 🔁</h3>
-            <p>Your score: <strong>${score}/50</strong></p>
-            <p>You need at least 40/50. Please revise the lesson and take the assessment again.</p>
-          </div>
-        `;
-      }
-
-      renderChapters();
-    }
-
-    function resetProgress() {
-      const confirmReset = confirm("Are you sure you want to reset all progress?");
-
-      if (!confirmReset) {
-        return;
-      }
-
-      localStorage.removeItem("spanishUser");
-      localStorage.removeItem("unlockedChapter");
-      localStorage.removeItem("completedChapters");
-
-      location.reload();
-    }
-  </script>
-</body>
-</html>
+          <button onclick="speakSpanish
