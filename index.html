@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Spanish in 30 Days Only by Akash Sahu</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 330px;
+      background: #111827;
+      color: white;
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f97316, #dc2626);
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      font-size: 22px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+
+    .brand p,
+    .brand small {
+      margin: 2px 0;
+      color: #d1d5db;
+    }
+
+    .user-panel {
+      background: #1f2937;
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    .user-panel p,
+    .user-panel h2 {
+      margin: 0 0 8px;
+    }
+
+    .progress-wrap {
+      margin: 15px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #374151;
+      border-radius: 100px;
+      overflow: hidden;
+    }
+
+    .progress-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .chapter-button {
+      width: 100%;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      background: #1f2937;
+      color: white;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .chapter-button:hover {
+      background: #374151;
+    }
+
+    .chapter-button.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .chapter-button.completed {
+      border-left: 5px solid #22c55e;
+    }
+
+    .chapter-button.current {
+      border-left: 5px solid #f97316;
+    }
+
+    .main {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .hero-card {
+      min-height: 88vh;
+      background: white;
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 30px;
+      align-items: center;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #ffedd5;
+      color: #c2410c;
+      padding: 8px 13px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .hero-text h2 {
+      font-size: 44px;
+      line-height: 1.1;
+      margin: 18px 0;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      color: #4b5563;
+    }
+
+    .login-box {
+      margin-top: 28px;
+      display: grid;
+      gap: 12px;
+      max-width: 420px;
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 16px;
+    }
+
+    button {
+      border: none;
+      background: #2563eb;
+      color: white;
+      padding: 14px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid #9ca3af;
+      color: inherit;
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-visual {
+      display: grid;
+      gap: 20px;
+    }
+
+    .spanish-card {
+      background: linear-gradient(135deg, #fb923c, #ef4444);
+      color: white;
+      padding: 30px;
+      border-radius: 28px;
+      min-height: 250px;
+    }
+
+    .big-word {
+      font-size: 58px;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      font-weight: bold;
+    }
+
+    .mini-grid div {
+      background: #f9fafb;
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .topbar,
+    .dashboard-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 24px;
+      border-radius: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      background: white;
+      color: #1f2937;
+      border: 1px solid #d1d5db;
+    }
+
+    .tab.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .quiz-tab {
+      background: #f97316;
+      color: white;
+    }
+
+    .section {
+      display: none;
+      background: white;
+      padding: 24px;
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .active-section {
+      display: block;
+    }
+
+    .lesson-grid,
+    .vocab-grid,
+    .object-grid,
+    .roadmap {
+      display: grid;
+      gap: 15px;
+    }
+
+    .lesson-grid {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .lesson-card,
+    .vocab-card,
+    .object-card,
+    .roadmap-card,
+    .question-card {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      padding: 18px;
+      border-radius: 18px;
+    }
+
+    .vocab-grid {
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+
+    .object-grid {
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+
+    .object-card {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .object-card .emoji {
+      font-size: 45px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .story-box {
+      background: #fff7ed;
+      border-left: 5px solid #f97316;
+      padding: 20px;
+      border-radius: 16px;
+      line-height: 1.7;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .quiz-options label {
+      font-weight: normal;
+      background: white;
+      border: 1px solid #d1d5db;
+      padding: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .score-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+    }
+
+    .roadmap {
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .roadmap-card.locked {
+      opacity: 0.55;
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        max-height: 420px;
+      }
+
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h2 {
+        font-size: 34px;
+      }
+
+      .main {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">ES</div>
+        <div>
+          <h1>Learn Spanish</h1>
+          <p>in 30 Days Only</p>
+          <small>by Akash Sahu</small>
+        </div>
+      </div>
+
+      <div id="userPanel" class="user-panel hidden">
+        <p>Student</p>
+        <h2 id="studentName">Guest</h2>
+
+        <div class="progress-wrap">
+          <div class="progress-bar">
+            <span id="progressFill"></span>
+          </div>
+          <small id="progressText">0 / 30 chapters completed</small>
+        </div>
+
+        <button class="ghost-btn" onclick="resetProgress()">Reset Progress</button>
+      </div>
+
+      <nav id="chapterList" class="chapter-list"></nav>
+    </aside>
+
+    <main class="main">
+      <section id="loginScreen" class="hero-card">
+        <div class="hero-text">
+          <span class="tag">A0 to C1 Spanish Learning Path</span>
+
+          <h2>Hola! Start your Spanish journey from zero.</h2>
+
+          <p>
+            Create your username and start learning Spanish step by step.
+            Every chapter has lessons, vocabulary, sentences, grammar, stories,
+            and an assessment. Score 40 out of 50 to unlock the next chapter.
+          </p>
+
+          <div class="login-box">
+            <label for="username">Create your username</label>
+            <input id="username" type="text" placeholder="Example: Akash" />
+            <button onclick="createUser()">Start Learning</button>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="card spanish-card">
+            <h3>Today's Spanish</h3>
+            <p class="big-word">Hola</p>
+            <p>Hello</p>
+          </div>
+
+          <div class="mini-grid">
+            <div>🏠 Casa</div>
+            <div>🍎 Manzana</div>
+            <div>📚 Libro</div>
+            <div>☀️ Sol</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lessonScreen" class="hidden">
+        <div class="topbar">
+          <div>
+            <span id="levelBadge" class="tag"></span>
+            <h2 id="chapterTitle"></h2>
+            <p id="chapterGoal"></p>
+          </div>
+
+          <button class="ghost-btn" onclick="showDashboard()">Dashboard</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" onclick="showSection('learn', this)">A. Lesson</button>
+          <button class="tab" onclick="showSection('vocab', this)">B. Vocabulary</button>
+          <button class="tab" onclick="showSection('sentences', this)">C. Sentences</button>
+          <button class="tab" onclick="showSection('story', this)">D. Story</button>
+          <button class="tab quiz-tab" onclick="showSection('quiz', this)">Assessment</button>
+        </div>
+
+        <div id="learn" class="section active-section"></div>
+        <div id="vocab" class="section"></div>
+        <div id="sentences" class="section"></div>
+        <div id="story" class="section"></div>
+        <div id="quiz" class="section"></div>
+      </section>
+
+      <section id="dashboardScreen" class="hidden">
+        <div class="dashboard-head">
+          <div>
+            <span class="tag">Student Dashboard</span>
+            <h2>Your 30-Day Spanish Roadmap</h2>
+            <p>Complete each chapter assessment to unlock the next one.</p>
+          </div>
+        </div>
+
+        <div id="roadmap" class="roadmap"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const chapterTopics = [
+      ["A0", "Alphabet, greetings, and sounds", "Learn Spanish letters, hello, goodbye, and basic sounds."],
+      ["A0", "Numbers, days, and classroom words", "Learn numbers, weekdays, and simple classroom words."],
+      ["A1", "Family and personal introduction", "Introduce yourself and talk about your family."],
+      ["A1", "Food, drinks, and restaurant basics", "Order food and understand basic food words."],
+      ["A1", "Home, objects, and daily items", "Name common objects around you."],
+      ["A1", "Daily routine and time", "Talk about your day, time, and schedule."],
+      ["A1", "Present tense: regular verbs", "Use -ar, -er, and -ir verbs in simple sentences."],
+      ["A1", "Questions and answers", "Ask basic questions and respond clearly."],
+      ["A1", "Shopping and prices", "Talk about buying things and asking prices."],
+      ["A2", "Travel, transport, and directions", "Ask for directions and travel help."],
+      ["A2", "Past tense introduction", "Talk about simple past actions."],
+      ["A2", "Health and emergencies", "Explain health problems and ask for help."],
+      ["A2", "Weather and seasons", "Talk about weather and plans."],
+      ["A2", "Hobbies and opinions", "Share likes, dislikes, and opinions."],
+      ["A2", "Work and interviews", "Talk about your job, skills, and career."],
+      ["B1", "Making plans", "Make, accept, and reject plans politely."],
+      ["B1", "Storytelling in past tense", "Tell a short story using past events."],
+      ["B1", "Future tense", "Talk about future goals and plans."],
+      ["B1", "Comparisons", "Compare people, places, and things."],
+      ["B1", "Problem solving conversations", "Explain problems and suggest solutions."],
+      ["B1", "Formal emails", "Write polite Spanish emails."],
+      ["B2", "Advanced opinions", "Defend opinions with reasons."],
+      ["B2", "News and society", "Discuss news, culture, and society."],
+      ["B2", "Customer support Spanish", "Handle customer support messages in Spanish."],
+      ["B2", "Professional meetings", "Speak in meetings and presentations."],
+      ["B2", "Conditionals", "Use if-statements and polite requests."],
+      ["C1", "Fluency building", "Speak naturally with connectors and expressions."],
+      ["C1", "Debate and persuasion", "Argue clearly and respectfully."],
+      ["C1", "Reading long texts", "Understand longer Spanish passages."],
+      ["C1", "Final fluency challenge", "Review everything and complete final challenge."]
+    ];
+
+    const vocabBank = [
+      ["Hola", "Hello", "👋"],
+      ["Adiós", "Goodbye", "👋"],
+      ["Gracias", "Thank you", "🙏"],
+      ["Por favor", "Please", "🤝"],
+      ["Sí", "Yes", "✅"],
+      ["No", "No", "❌"],
+      ["Casa", "House", "🏠"],
+      ["Agua", "Water", "💧"],
+      ["Comida", "Food", "🍽️"],
+      ["Amigo", "Friend", "🧑‍🤝‍🧑"],
+      ["Familia", "Family", "👨‍👩‍👧"],
+      ["Libro", "Book", "📚"],
+      ["Escuela", "School", "🏫"],
+      ["Trabajo", "Work", "💼"],
+      ["Dinero", "Money", "💰"],
+      ["Tiempo", "Time / weather", "⏰"],
+      ["Día", "Day", "☀️"],
+      ["Noche", "Night", "🌙"],
+      ["Buenos días", "Good morning", "🌅"],
+      ["Buenas noches", "Good night", "🌃"],
+      ["Perro", "Dog", "🐶"],
+      ["Gato", "Cat", "🐱"],
+      ["Mesa", "Table", "🪑"],
+      ["Silla", "Chair", "🪑"],
+      ["Puerta", "Door", "🚪"],
+      ["Ventana", "Window", "🪟"],
+      ["Teléfono", "Phone", "📱"],
+      ["Computadora", "Computer", "💻"],
+      ["Coche", "Car", "🚗"],
+      ["Tren", "Train", "🚆"],
+      ["Avión", "Plane", "✈️"],
+      ["Hospital", "Hospital", "🏥"],
+      ["Restaurante", "Restaurant", "🍴"],
+      ["Café", "Coffee", "☕"],
+      ["Leche", "Milk", "🥛"],
+      ["Pan", "Bread", "🍞"],
+      ["Arroz", "Rice", "🍚"],
+      ["Pollo", "Chicken", "🍗"],
+      ["Verdura", "Vegetable", "🥦"],
+      ["Fruta", "Fruit", "🍎"],
+      ["Rojo", "Red", "🔴"],
+      ["Azul", "Blue", "🔵"],
+      ["Verde", "Green", "🟢"],
+      ["Grande", "Big", "⬆️"],
+      ["Pequeño", "Small", "⬇️"],
+      ["Rápido", "Fast", "⚡"],
+      ["Lento", "Slow", "🐢"],
+      ["Feliz", "Happy", "😊"],
+      ["Triste", "Sad", "😔"],
+      ["Importante", "Important", "⭐"],
+      ["Ayuda", "Help", "🆘"],
+      ["Pregunta", "Question", "❓"],
+      ["Respuesta", "Answer", "💬"],
+      ["Cliente", "Customer", "👤"],
+      ["Pedido", "Order", "📦"],
+      ["Pago", "Payment", "💳"],
+      ["Reembolso", "Refund", "↩️"],
+      ["Problema", "Problem", "⚠️"],
+      ["Solución", "Solution", "✅"],
+      ["Correo", "Email", "📧"]
+    ];
+
+    const sentenceBank = [
+      ["Me llamo Akash.", "My name is Akash."],
+      ["Soy de India.", "I am from India."],
+      ["Estoy aprendiendo español.", "I am learning Spanish."],
+      ["No entiendo.", "I do not understand."],
+      ["¿Puede repetir, por favor?", "Can you repeat, please?"],
+      ["Quiero agua.", "I want water."],
+      ["Necesito ayuda.", "I need help."],
+      ["Tengo una pregunta.", "I have a question."],
+      ["Vivo en Ahmedabad.", "I live in Ahmedabad."],
+      ["Trabajo en atención al cliente.", "I work in customer support."],
+      ["Me gusta aprender idiomas.", "I like learning languages."],
+      ["Hoy es un buen día.", "Today is a good day."],
+      ["Voy al trabajo.", "I go to work."],
+      ["Estoy en casa.", "I am at home."],
+      ["El libro está en la mesa.", "The book is on the table."],
+      ["Quiero comprar comida.", "I want to buy food."],
+      ["¿Cuánto cuesta esto?", "How much does this cost?"],
+      ["¿Dónde está el restaurante?", "Where is the restaurant?"],
+      ["Mi familia es importante.", "My family is important."],
+      ["Gracias por su paciencia.", "Thank you for your patience."],
+      ["Lamento la molestia.", "I am sorry for the inconvenience."],
+      ["Voy a revisar el problema.", "I am going to check the issue."],
+      ["Le enviaré una actualización.", "I will send you an update."],
+      ["El pago fue confirmado.", "The payment was confirmed."],
+      ["El pedido está en camino.", "The order is on the way."],
+      ["Necesito más información.", "I need more information."],
+      ["Mañana voy a estudiar.", "Tomorrow I am going to study."],
+      ["Ayer estudié español.", "Yesterday I studied Spanish."],
+      ["Si tengo tiempo, practicaré.", "If I have time, I will practice."],
+      ["Puedo hablar un poco de español.", "I can speak a little Spanish."]
+    ];
+
+    const grammarLessons = [
+      "Spanish nouns have gender. Many words ending in -o are masculine, like el libro. Many words ending in -a are feminine, like la casa.",
+      "Use ser for identity: Soy Akash means I am Akash. Use estar for location or temporary state: Estoy en casa means I am at home.",
+      "Spanish adjectives usually come after the noun. Casa grande means big house.",
+      "Regular -ar verbs: hablar becomes yo hablo, tú hablas, él habla.",
+      "Regular -er verbs: comer becomes yo como, tú comes, él come.",
+      "Regular -ir verbs: vivir becomes yo vivo, tú vives, él vive.",
+      "To ask a question, use Spanish question marks: ¿Dónde está la casa?",
+      "For future plans, use voy a + verb. Voy a estudiar means I am going to study.",
+      "For polite customer support Spanish, use usted. ¿Puede ayudarme? means Can you help me?",
+      "Use connectors to sound fluent: porque means because, pero means but, entonces means then."
+    ];
+
+    function buildChapters() {
+      return chapterTopics.map((topic, index) => {
+        const start = (index * 2) % vocabBank.length;
+
+        const vocab = [];
+        for (let i = 0; i < 20; i++) {
+          vocab.push(vocabBank[(start + i) % vocabBank.length]);
+        }
+
+        const sentStart = index % sentenceBank.length;
+
+        const sentences = [];
+        for (let i = 0; i < 20; i++) {
+          sentences.push(sentenceBank[(sentStart + i) % sentenceBank.length]);
+        }
+
+        const quiz = [
+          {
+            q: `What does "${vocab[0][0]}" mean?`,
+            options: [vocab[0][1], vocab[1][1], vocab[2][1], vocab[3][1]],
+            answer: vocab[0][1]
+          },
+          {
+            q: `What does "${vocab[4][0]}" mean?`,
+            options: [vocab[5][1], vocab[4][1], vocab[6][1], vocab[7][1]],
+            answer: vocab[4][1]
+          },
+          {
+            q: `Translate: "${sentences[0][1]}"`,
+            options: [sentences[0][0], sentences[1][0], sentences[2][0], sentences[3][0]],
+            answer: sentences[0][0]
+          },
+          {
+            q: `Translate: "${sentences[4][1]}"`,
+            options: [sentences[5][0], sentences[6][0], sentences[4][0], sentences[7][0]],
+            answer: sentences[4][0]
+          },
+          {
+            q: "What is the Spanish word for thank you?",
+            options: ["Hola", "Gracias", "Casa", "Libro"],
+            answer: "Gracias"
+          },
+          {
+            q: "Which word means please?",
+            options: ["Por favor", "No", "Rápido", "Dinero"],
+            answer: "Por favor"
+          },
+          {
+            q: "What does 'Necesito ayuda' mean?",
+            options: ["I need help", "I like food", "I am at home", "Good night"],
+            answer: "I need help"
+          },
+          {
+            q: "What is customer in Spanish?",
+            options: ["Cliente", "Pedido", "Pago", "Correo"],
+            answer: "Cliente"
+          },
+          {
+            q: "What is house in Spanish?",
+            options: ["Casa", "Agua", "Trabajo", "Noche"],
+            answer: "Casa"
+          },
+          {
+            q: "What score is needed to pass this chapter?",
+            options: ["20", "30", "40", "50"],
+            answer: "40"
+          }
+        ];
+
+        return {
+          id: index + 1,
+          level: topic[0],
+          title: `Day ${index + 1}: ${topic[1]}`,
+          goal: topic[2],
+          grammar: grammarLessons[index % grammarLessons.length],
+          teacherNote: `Today you are learning ${topic[1].toLowerCase()}. Read the Spanish word, say it loudly, then check the English meaning.`,
+          vocab,
+          sentences,
+          storySpanish: `Hola, me llamo Akash. Estoy aprendiendo español cada día. Hoy estudio nuevas palabras y frases. Uso ejemplos simples, leo una historia pequeña y practico con preguntas. Paso a paso, puedo hablar, leer y escribir mejor en español.`,
+          storyEnglish: `Hello, my name is Akash. I am learning Spanish every day. Today I study new words and sentences. I use simple examples, read a small story, and practice with questions. Step by step, I can speak, read, and write better in Spanish.`,
+          quiz
+        };
+      });
+    }
+
+    const chapters = buildChapters();
+
+    let currentUser = localStorage.getItem("spanishUser") || "";
+    let unlockedChapter = Number(localStorage.getItem("unlockedChapter")) || 1;
+    let completedChapters = JSON.parse(localStorage.getItem("completedChapters") || "[]");
+    let currentChapterId = unlockedChapter;
+
+    window.onload = function () {
+      if (currentUser) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("userPanel").classList.remove("hidden");
+        document.getElementById("studentName").innerText = currentUser;
+        renderChapters();
+        showDashboard();
+      }
+    };
+
+    function createUser() {
+      const name = document.getElementById("username").value.trim();
+
+      if (!name) {
+        alert("Please enter a username.");
+        return;
+      }
+
+      currentUser = name;
+
+      localStorage.setItem("spanishUser", currentUser);
+      localStorage.setItem("unlockedChapter", "1");
+      localStorage.setItem("completedChapters", "[]");
+
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("userPanel").classList.remove("hidden");
+      document.getElementById("studentName").innerText = currentUser;
+
+      renderChapters();
+      showDashboard();
+    }
+
+    function renderChapters() {
+      const list = document.getElementById("chapterList");
+      list.innerHTML = "";
+
+      chapters.forEach((chapter) => {
+        const btn = document.createElement("button");
+        btn.className = "chapter-button";
+
+        btn.innerHTML = `
+          <strong>${chapter.id}. ${chapter.level}</strong><br>
+          ${chapter.title.replace("Day " + chapter.id + ": ", "")}
+        `;
+
+        if (completedChapters.includes(chapter.id)) {
+          btn.classList.add("completed");
+        }
+
+        if (chapter.id === unlockedChapter && !completedChapters.includes(chapter.id)) {
+          btn.classList.add("current");
+        }
+
+        if (chapter.id > unlockedChapter) {
+          btn.classList.add("locked");
+          btn.onclick = () => alert("This chapter is locked. Pass the previous chapter assessment first.");
+        } else {
+          btn.onclick = () => openChapter(chapter.id);
+        }
+
+        list.appendChild(btn);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const percent = Math.round((completedChapters.length / chapters.length) * 100);
+
+      document.getElementById("progressFill").style.width = percent + "%";
+      document.getElementById("progressText").innerText = `${completedChapters.length} / 30 chapters completed`;
+    }
+
+    function showDashboard() {
+      document.getElementById("lessonScreen").classList.add("hidden");
+      document.getElementById("dashboardScreen").classList.remove("hidden");
+
+      renderRoadmap();
+    }
+
+    function renderRoadmap() {
+      const roadmap = document.getElementById("roadmap");
+      roadmap.innerHTML = "";
+
+      chapters.forEach((chapter) => {
+        const card = document.createElement("div");
+        card.className = "roadmap-card";
+
+        let status = "Locked 🔒";
+
+        if (completedChapters.includes(chapter.id)) {
+          status = "Completed ✅";
+        } else if (chapter.id === unlockedChapter) {
+          status = "Unlocked 🔓";
+        }
+
+        if (chapter.id > unlockedChapter) {
+          card.classList.add("locked");
+        }
+
+        card.innerHTML = `
+          <span class="tag">${chapter.level}</span>
+          <h3>${chapter.title}</h3>
+          <p>${chapter.goal}</p>
+          <p><strong>Status:</strong> ${status}</p>
+          <button onclick="openChapter(${chapter.id})" ${chapter.id > unlockedChapter ? "disabled" : ""}>
+            ${chapter.id > unlockedChapter ? "Locked" : "Start Chapter"}
+          </button>
+        `;
+
+        roadmap.appendChild(card);
+      });
+    }
+
+    function openChapter(id) {
+      if (id > unlockedChapter) {
+        alert("This chapter is locked. Complete the previous assessment first.");
+        return;
+      }
+
+      currentChapterId = id;
+      const chapter = chapters[id - 1];
+
+      document.getElementById("dashboardScreen").classList.add("hidden");
+      document.getElementById("lessonScreen").classList.remove("hidden");
+
+      document.getElementById("levelBadge").innerText = chapter.level;
+      document.getElementById("chapterTitle").innerText = chapter.title;
+      document.getElementById("chapterGoal").innerText = chapter.goal;
+
+      buildLesson(chapter);
+      buildVocabulary(chapter);
+      buildSentences(chapter);
+      buildStory(chapter);
+      buildQuiz(chapter);
+
+      showSection("learn", document.querySelector(".tab"));
+    }
+
+    function showSection(id, button) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active-section"));
+      document.getElementById(id).classList.add("active-section");
+
+      document.querySelectorAll(".tab").forEach(tab => tab.classList.remove("active"));
+
+      if (button) {
+        button.classList.add("active");
+      }
+    }
+
+    function buildLesson(chapter) {
+      document.getElementById("learn").innerHTML = `
+        <h2>A. Teacher Lesson</h2>
+
+        <div class="lesson-grid">
+          <div class="lesson-card">
+            <h3>Teacher Note</h3>
+            <p>${chapter.teacherNote}</p>
+          </div>
+
+          <div class="lesson-card">
+            <h3>Grammar</h3>
+            <p>${chapter.grammar}</p>
+          </div>
+
+          <div class="lesson-card">
+            <h3>How to Practice</h3>
+            <p>
+              1. Read the Spanish word.<br>
+              2. Say it loudly.<br>
+              3. Check the English meaning.<br>
+              4. Write your own sentence.<br>
+              5. Take the assessment.
+            </p>
+          </div>
+        </div>
+
+        <h3>Picture Learning</h3>
+
+        <div class="object-grid">
+          ${chapter.vocab.slice(0, 8).map(v => `
+            <div class="object-card">
+              <span class="emoji">${v[2]}</span>
+              <span>${v[0]}</span>
+              <small><br>${v[1]}</small>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function buildVocabulary(chapter) {
+      document.getElementById("vocab").innerHTML = `
+        <h2>B. 20 Vocabulary Words</h2>
+        <p>Read each word, speak it loudly, and write it in your notebook.</p>
+
+        <div class="vocab-grid">
+          ${chapter.vocab.map((v, i) => `
+            <div class="vocab-card">
+              <h3>${i + 1}. ${v[2]} ${v[0]}</h3>
+              <p><strong>English:</strong> ${v[1]}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function buildSentences(chapter) {
+      document.getElementById("sentences").innerHTML = `
+        <h2>C. 20 Daily Sentences</h2>
+        <p>These are practical Spanish sentences taught through English.</p>
+
+        <div class="lesson-grid">
+          ${chapter.sentences.map((s, i) => `
+            <div class="lesson-card">
+              <h3>${i + 1}. ${s[0]}</h3>
+              <p>${s[1]}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function buildStory(chapter) {
+      document.getElementById("story").innerHTML = `
+        <h2>D. Small Story</h2>
+
+        <div class="story-box">
+          <h3>Spanish Story</h3>
+          <p>${chapter.storySpanish}</p>
+
+          <h3>Meaning in English</h3>
+          <p>${chapter.storyEnglish}</p>
+        </div>
+
+        <h3>Writing Practice</h3>
+        <textarea rows="6" placeholder="Write 5 Spanish sentences from today's chapter..."></textarea>
+      `;
+    }
+
+    function buildQuiz(chapter) {
+      document.getElementById("quiz").innerHTML = `
+        <h2>Assessment - 50 Marks</h2>
+        <p>You must score at least <strong>40 out of 50</strong> to unlock the next chapter.</p>
+
+        <form id="quizForm">
+          ${chapter.quiz.map((q, i) => `
+            <div class="question-card">
+              <h3>${i + 1}. ${q.q}</h3>
+
+              <div class="quiz-options">
+                ${q.options.map(opt => `
+                  <label>
+                    <input type="radio" name="q${i}" value="${opt}">
+                    ${opt}
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+        </form>
+
+        <button onclick="submitQuiz()">Submit Assessment</button>
+
+        <div id="scoreResult"></div>
+      `;
+    }
+
+    function submitQuiz() {
+      const chapter = chapters[currentChapterId - 1];
+      let correct = 0;
+
+      chapter.quiz.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+
+        if (selected && selected.value === q.answer) {
+          correct++;
+        }
+      });
+
+      const score = correct * 5;
+      const result = document.getElementById("scoreResult");
+
+      if (score >= 40) {
+        if (!completedChapters.includes(currentChapterId)) {
+          completedChapters.push(currentChapterId);
+        }
+
+        if (unlockedChapter === currentChapterId && unlockedChapter < 30) {
+          unlockedChapter++;
+        }
+
+        localStorage.setItem("completedChapters", JSON.stringify(completedChapters));
+        localStorage.setItem("unlockedChapter", String(unlockedChapter));
+
+        result.innerHTML = `
+          <div class="score-box">
+            <h3>Passed ✅</h3>
+            <p>Your score: <strong>${score}/50</strong></p>
+            <p>Great job! The next chapter is now unlocked.</p>
+            <button onclick="showDashboard()">Go to Dashboard</button>
+          </div>
+        `;
+      } else {
+        result.innerHTML = `
+          <div class="score-box">
+            <h3>Try Again 🔁</h3>
+            <p>Your score: <strong>${score}/50</strong></p>
+            <p>You need at least 40/50. Please revise the lesson and take the assessment again.</p>
+          </div>
+        `;
+      }
+
+      renderChapters();
+    }
+
+    function resetProgress() {
+      const confirmReset = confirm("Are you sure you want to reset all progress?");
+
+      if (!confirmReset) {
+        return;
+      }
+
+      localStorage.removeItem("spanishUser");
+      localStorage.removeItem("unlockedChapter");
+      localStorage.removeItem("completedChapters");
+
+      location.reload();
+    }
+  </script>
+</body>
+</html>
